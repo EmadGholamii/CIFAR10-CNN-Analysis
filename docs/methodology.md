@@ -1,0 +1,23 @@
+# Methodology and limitations
+
+## Dataset and models
+
+The revised experiments preserve the original CIFAR-10 split sizes and seed: 45,000 training images, 5,000 validation images, and the untouched official 10,000-image test set. Training and validation indices are generated once per experiment with the same seed. The baseline uses three convolutional layers (32, 64, 128 channels), each with 3×3 filters, padding 1, batch normalization, ReLU and 2×2 max pooling. After flattening it has a 512-unit fully connected layer, dropout 0.3 and ten output logits. Depth experiments retain the 2/3/4-layer variants and 20-epoch budgets. Their channel counts, and fully connected input dimensions, change with depth; this does not isolate depth independently of capacity.
+
+The regularization and batch-normalization notebooks actually used two fully connected hidden layers (512 and 256), not the simpler baseline classifier. The revised configurations retain this distinction. Regularization changes dropout and weight decay; paired batch-normalization runs otherwise use the same architecture and settings. The AdamW default weight decay in the source baseline was 0.01, while the regularization and BN experiments explicitly selected other values.
+
+## Training, evaluation and historical discrepancies
+
+- AdamW, cross-entropy, batch size 256, initial LR 0.001 and step schedule (every 3 epochs, gamma 0.7) are the baseline settings. The revised implementation averages loss and first-convolution gradient statistics by sample count and records training/validation accuracy, which were absent from the source logs.
+- Each run clones a CPU checkpoint when validation loss improves, restores it, and evaluates the official test set once. Comparing many configurations using test metrics is descriptive; use validation metrics for model/hyperparameter decisions, and reserve an untouched test set for a final claim.
+- The depth study's source logs show 20 epochs, not the 15 described in the report. Decreasing first-layer mean absolute gradients can suggest weaker gradient flow, but cannot alone establish vanishing gradients. Exact values were not printed.
+- Augmentation uses horizontal flips, padded random crops and color jitter. The original implementation concatenated its 45,000-example training subset with augmented views of all 50,000 official training examples, letting validation images enter training. The revised implementation concatenates only the 45,000 training indices twice; validation and test images are not augmented. This retains the idea of additional augmented views, but results are not a controlled equal-update comparison.
+- Transfer learning uses the ImageNet-pretrained ResNet18 weights API, 224×224 inputs, and ImageNet normalization instead of the source's 0.5 normalization. Phase one trains the classification head for 15 epochs with frozen backbone parameters **and frozen BatchNorm statistics**; phase two fine-tunes the entire network from the restored head-stage checkpoint for 20 epochs at LR 0.0001. The source head output shows 15 epochs while its saved function default is 20. The archived results are interpreted according to recorded epoch logs; the new defaults match those logs. These corrections and the longer training budget make the transfer comparison descriptive.
+- The source schedule comparison used constant LR 0.001, StepLR, and cosine annealing with T_max=10 over 15 epochs (the cosine schedule rises again after its minimum). The revised code instead spans the requested budget with T_max=epochs, so cosine LR falls across the run. The old curves remain separately archived.
+- The historical Grad-CAM notebook's first attempted example raised a requires-grad-to-NumPy error. A later cell successfully created five images using detach. The new implementation captures the last convolution, uses autograd to calculate the target-class gradients, removes its hook even on failure, and draws seeded visual examples; original image indices were not saved.
+
+## Interpretation
+
+All numerical historical values are recorded outputs, not freshly measured performance. They come from single runs; no significance or repeated-seed estimates are available. In particular, the augmented run's validation scores are compromised and the checkpoint-selection bug affects the interpretation of all historical runs. The new evaluation pipeline was verified on synthetic inputs, but full CIFAR-10 and pretrained ResNet18 training were not rerun. No historical checkpoint files or raw CIFAR data are bundled.
+
+Grad-CAM illustrates local sensitivity of a selected class score, not proof of causal reasoning or model reliability. Correct classifications in five examples are not representative evidence of general accuracy.

@@ -1,0 +1,22 @@
+run_id,group,source_notebook,training_cell,metrics_cell,epochs,accuracy,precision_weighted,recall_weighted,f1_weighted,min_val_loss,min_val_loss_epoch,final_train_loss,final_val_loss,duplicate_of,limitations
+baseline_cnn,baseline,p1.ipynb,4,5,15,0.7992,0.8009,0.7992,0.7994,0.6232,10,0.1856,0.6322,,"Source state_dict reference, not a deep copy"
+depth_2,depth,p2(1).ipynb,4,5,20,0.7648,0.7665,0.7648,0.7642,0.7067,14,0.2982,0.7162,,"Source state_dict reference, not a deep copy"
+depth_3,depth,p2(1).ipynb,10,11,20,0.789,0.7903,0.789,0.7889,0.626,11,0.1442,0.6721,,"Source state_dict reference, not a deep copy"
+depth_4,depth,p2(1).ipynb,16,17,20,0.8035,0.8039,0.8035,0.8035,0.6668,8,0.0057,0.8934,,"Source state_dict reference, not a deep copy"
+dropout_0p1_wd_0p001,regularization,p3_1.ipynb,4,5,15,0.7913,0.7941,0.7913,0.792,0.6629,7,0.0828,0.8242,,"Source state_dict reference, not a deep copy"
+dropout_0p4_wd_0p001,regularization,p3_1.ipynb,9,10,15,0.7834,0.789,0.7834,0.7847,0.6202,10,0.2759,0.6901,,"Source state_dict reference, not a deep copy"
+dropout_0p7_wd_0p001,regularization,p3_1.ipynb,14,15,15,0.7641,0.7641,0.7641,0.7606,0.6843,14,0.6205,0.7008,,"Source state_dict reference, not a deep copy"
+dropout_0p2_wd_0p1,regularization,p3_1.ipynb,19,20,15,0.7862,0.7962,0.7862,0.7887,0.621,9,0.1391,0.7744,,"Source state_dict reference, not a deep copy"
+dropout_0p2_wd_0p00001,regularization,p3_1.ipynb,24,25,15,0.7842,0.794,0.7842,0.7844,0.6481,9,0.125,0.8181,,"Source state_dict reference, not a deep copy"
+wd_0p1,regularization,p3_2.ipynb,4,5,15,0.788,0.7912,0.788,0.7883,0.682,4,0.0262,0.9166,,"Source state_dict reference, not a deep copy"
+wd_0p001,regularization,p3_2.ipynb,9,10,15,0.7797,0.7821,0.7797,0.7796,0.6345,7,0.0177,0.9261,,"Source state_dict reference, not a deep copy"
+wd_0p00001,regularization,p3_2.ipynb,14,15,15,0.7912,0.7919,0.7912,0.7911,0.6673,6,0.0216,0.9641,,"Source state_dict reference, not a deep copy"
+with_bn,batch_norm,p4(1).ipynb,4,5,15,0.7935,0.7932,0.7935,0.792,0.638,8,0.1902,0.7277,,"Source state_dict reference, not a deep copy"
+without_bn,batch_norm,p4(1).ipynb,9,10,15,0.7674,0.7675,0.7674,0.7664,0.6855,12,0.2823,0.725,,"Source state_dict reference, not a deep copy"
+resnet18_head,transfer,p5(1).ipynb,3,4,15,0.8057,0.8073,0.8057,0.8051,0.5532,14,0.5147,0.5577,,Frozen parameters but BatchNorm running statistics updated; output 15 epochs vs current default 20
+resnet18_finetuned,transfer,p5(1).ipynb,6,7,20,0.9492,0.9492,0.9492,0.9491,0.1655,6,0,0.1847,,Continues head training; source checkpoint is not a deep copy
+augmented_cnn,augmentation,p6(1).ipynb,3,4,15,0.8136,0.8216,0.8136,0.814,0.4234,14,0.4395,0.4684,,Validation leakage (augmented full training split)
+step_lr,scheduling,p7.ipynb,4,5,15,0.7992,0.8009,0.7992,0.7994,0.6232,10,0.1856,0.6322,baseline_cnn,"Source state_dict reference, not a deep copy"
+constant_lr,scheduling,p7.ipynb,8,9,15,0.7852,0.79,0.7852,0.7833,0.6265,9,0.2101,0.7114,,"Source state_dict reference, not a deep copy"
+cosine_lr,scheduling,p7.ipynb,12,13,15,0.7887,0.7937,0.7887,0.7873,0.5835,12,0.3574,0.615,,"Source state_dict reference, not a deep copy"
+gradcam_baseline,gradcam,p8.ipynb,0,0,15,0.7992,0.8009,0.7992,0.7994,0.6232,10,0.1856,0.6322,baseline_cnn,"Source state_dict reference, not a deep copy"
